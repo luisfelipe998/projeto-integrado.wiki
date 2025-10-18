@@ -64,8 +64,6 @@
 # 7 Estrutura de Diretórios
 > Mostre a organização de pastas e arquivos principais do projeto.  
 > Exemplo:  
-> /
->
 > ├── src/  
 > ├── docs/  
 > ├── tests/
