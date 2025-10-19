@@ -68,5 +68,5 @@
 > ├── docs/  
 > ├── tests/
 
-# Melhores práticas
+# 8 Melhores práticas
 > Liste as melhores práticas definidas a serem adotadas, bem como design patterns e toda outra informação que venha ser relevante para manter o alto padrão de desenvolvimento do sistema
