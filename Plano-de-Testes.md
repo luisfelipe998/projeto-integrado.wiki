@@ -155,6 +155,6 @@ Padronizar a identificação, registro, triagem, correção, verificação e enc
 - Toda correção exige **evidência** e, quando aplicável, **teste automatizado** associado.
 - Métricas mínimas: defeitos por severidade, tempo médio de correção (MTTR), taxa de reabertura.
 
-**Ferramenta de rastreio:** utilizar o rastreador oficial do projeto (Aba Projects do repositório).
+**Ferramenta de rastreio:** utilizar o rastreador oficial do projeto. Criar uma "Issue" que após análise será promovida para uma atividade (task) na aba Projects do repositório.
 
 ---
