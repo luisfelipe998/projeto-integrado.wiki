@@ -136,6 +136,8 @@ A rastreabilidade será garantida por meio de um arquivo gerado durante o proces
 ### 7.3 Armazenamento
 O artefato de execução dos testes será salvo em artefato atrelado ao build na github action e armazenado por 90 dias.
 
+---
+
 ## 8. Gestão de Defeitos
 
 ### 8.1 Objetivo
@@ -156,5 +158,3 @@ Padronizar a identificação, registro, triagem, correção, verificação e enc
 - Métricas mínimas: defeitos por severidade, tempo médio de correção (MTTR), taxa de reabertura.
 
 **Ferramenta de rastreio:** utilizar o rastreador oficial do projeto. Criar uma "Issue" que após análise será promovida para uma atividade (task) na aba Projects do repositório.
-
----
