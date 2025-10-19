@@ -7,7 +7,7 @@ Estabelecer as etapas e os tipos de teste necessários para garantir que o siste
 
 Validação dos **requisitos funcionais** definidos.
 
-## 1.2 Fora de escopo
+## 1.2 Fora do Escopo
 Validação de **requisitos não funcionais**, que serão tratados posteriormente, tais como:
 - **Desempenho e capacidade**: latência, throughput, carga
 - **Segurança**: autenticação, autorização, vulnerabilidades
@@ -106,7 +106,7 @@ Legenda: **R** = Responsável · **A** = Aprovador · **C** = Consultado · **I*
 | Tipo de Teste   | Ferramenta                 | Finalidade resumida                                   |
 |-----------------|------------------------------------|--------------------------------------------------------|
 | **Unidade**     | Jest                 | Testes isolados de funções/módulos + cobertura         |
-| **Integração**  | Testconainers    | Exercitar contratos e dependências (HTTP/DB)           |
+| **Integração**  | Testcontainers    | Exercitar contratos e dependências (HTTP/DB)           |
 | **Sistema (API)** | Newman          | Execução de coleções da API (ponta a ponta via HTTP)   |
 | **Aceitação**   | Gherkin | Validação contra critérios de aceite      |
 
