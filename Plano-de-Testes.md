@@ -107,7 +107,7 @@ Legenda: **R** = Responsável · **A** = Aprovador · **C** = Consultado · **I*
 |-----------------|------------------------------------|--------------------------------------------------------|
 | **Unidade**     | Jest                 | Testes isolados de funções/módulos + cobertura         |
 | **Integração**  | Testcontainers    | Exercitar contratos e dependências (HTTP/DB)           |
-| **Sistema (API)** | Newman          | Execução de coleções da API (ponta a ponta via HTTP)   |
+| **Sistema (API)** | Bru CLI          | Execução de coleções da API (ponta a ponta via HTTP)   |
 | **Aceitação**   | Gherkin | Validação contra critérios de aceite      |
 
 ---
