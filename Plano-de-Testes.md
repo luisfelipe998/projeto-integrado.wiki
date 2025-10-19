@@ -134,7 +134,7 @@ A rastreabilidade será garantida por meio de um arquivo gerado durante o proces
   - Links ou referências para evidências (se aplicável).
 
 ### 7.3 Armazenamento
-O artefato de execução dos testes será salvo em pasta específica do projeto.
+O artefato de execução dos testes será salvo em artefato atrelado ao build na github action e armazenado por 90 dias.
 
 ## 8. Gestão de Defeitos
 
