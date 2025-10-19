@@ -23,8 +23,8 @@ Validação de **requisitos não funcionais**, que serão tratados posteriorment
 flowchart TB
   subgraph Verificação
     A[Levantamento de Requisitos] --> B[Análise de Sistema]
-    B --> C[Desenho de Software]
-    C --> D[Desenho de Módulos]
+    B --> C[Design de Software]
+    C --> D[Design de Módulos]
   end
 
   D --> E[Codificação]
@@ -59,7 +59,7 @@ flowchart TB
 **Responsável:** QA Líder.  
 **Evidências:** Relatórios de execução e registros de resultados.
 
-### 3.3 Desenho de Software ↔ Teste de Integração
+### 3.3 Design de Software ↔ Teste de Integração
 **Objetivo:** Validar a comunicação e interação entre os módulos ou componentes do sistema.  
 **Atividades:**
 - Desenvolver e executar casos de teste de integração.
@@ -67,7 +67,7 @@ flowchart TB
 **Responsável:** Líder Técnico de Integração.  
 **Evidências:** Relatórios de integração e validação de contratos.
 
-### 3.4 Desenho de Módulos ↔ Teste de Unidade
+### 3.4 Design de Módulos ↔ Teste de Unidade
 **Objetivo:** Garantir que cada módulo funcione corretamente de forma isolada.  
 **Atividades:**
 - Criar e executar testes de unidade automatizados.
