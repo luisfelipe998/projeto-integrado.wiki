@@ -2,7 +2,7 @@
 
 * A Wiki também é um repositório Git: cada página tem histórico, autor, diff e commit.
 
-* Alinhamento de documentação com o código por release: É possível a Wiki com a mesma tag do código (v1.4.0), ou mantenha diretórios por versão. Assim, quem usa a v1 lê a doc da v1.
+* Alinhamento de documentação com o código por release: É possível manter diretórios por versão. Assim, quem usa a v1 lê a doc da v1.
 
 * Auditoria e rastreabilidade: comentários de commit e links para issues/PRs mostram por que determinada instrução mudou.
 
