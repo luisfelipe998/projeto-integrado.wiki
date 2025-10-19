@@ -3,6 +3,18 @@
 ## 1. Objetivo
 Estabelecer as etapas e os tipos de teste necessários para garantir que o sistema seja desenvolvido corretamente (**verificação**) e atenda aos requisitos e expectativas do usuário (**validação**), conforme o modelo em “V”.
 
+## 1.1 Dentro do Escopo
+
+Validação dos **requisitos funcionais** definidos.
+
+## 1.2 Fora de escopo
+Validação de **requisitos não funcionais**, que serão tratados posteriormente, tais como:
+- **Desempenho e capacidade**: latência, throughput, carga
+- **Segurança**: autenticação, autorização, vulnerabilidades
+- **Disponibilidade e continuidade**: resiliência, recuperação
+- **Confiabilidade**: erros, retries, idempotência
+- **Escalabilidade**: horizontal evertical
+
 ---
 
 ## 2. Estrutura do Modelo V
@@ -73,18 +85,34 @@ flowchart TB
 
 ---
 
-## 4. Ferramentas e Ambientes (Projeto JS/TS)
+## 4. Governança e Papéis (Matriz RACI Simplificada)
+
+| Atividade / Etapa                                   | Product Owner | QA Líder | Líder Técnico de Integração | Líder de Desenvolvimento | Dev(s) do Módulo | DevOps/CI |
+|-----------------------------------------------------|:-------------:|:--------:|:----------------------------:|:------------------------:|:----------------:|:---------:|
+| Definir requisitos e critérios de aceitação         | RA             | C        | I                            | I                        | I                | I         |
+| Planejar estratégia de testes (Modelo V)            | C             | RA        | C                            | C                        | I                | C         |
+| Casos de teste de aceitação (UAT)                   | A             | R        | I                            | I                        | I                | I         |
+| Casos de teste de sistema                           | C             | R        | C                            | C                        | I                | I         |
+| Casos de teste de integração                        | I             | C        | R                            | C                        | C                | I         |
+| Casos de teste de unidade                           | I             | C        | C                            | R                        | R                | I         |
+| Execução de testes (por fase)                       | I             | R        | R (integração)                | R (unidade)              | R                | C         |
+| Gestão de defeitos (triagem e priorização)          | A             | R        | C                            | C                        | I                | I         |
+| Aprovação de release / aceite final                 | A             | C        | I                            | C                        | I                | C         |
+
+Legenda: **R** = Responsável · **A** = Aprovador · **C** = Consultado · **I** = Informado
+
+## 5. Ferramentas e Ambientes (Projeto JS/TS)
 
 | Tipo de Teste   | Ferramenta                 | Finalidade resumida                                   |
 |-----------------|------------------------------------|--------------------------------------------------------|
 | **Unidade**     | Jest                 | Testes isolados de funções/módulos + cobertura         |
-| **Integração**  | Supertest    | Exercitar contratos e dependências (HTTP/DB)           |
+| **Integração**  | Testconainers    | Exercitar contratos e dependências (HTTP/DB)           |
 | **Sistema (API)** | Newman          | Execução de coleções da API (ponta a ponta via HTTP)   |
 | **Aceitação**   | Gherkin | Validação contra critérios de aceite      |
 
 ---
 
-## 5. Critérios de Aceitação
+## 6. Critérios de Aceitação
 - Todos os requisitos devem possuir pelo menos um caso de teste associado.  
 - 100% dos testes críticos devem ser executados e aprovados.  
 - Nenhuma falha de alta severidade deve permanecer aberta.  
@@ -92,12 +120,12 @@ flowchart TB
 
 ---
 
-## 6. Rastreabilidade
+## 7. Rastreabilidade
 
-### 6.1 Estratégia
+### 7.1 Estratégia
 A rastreabilidade será garantida por meio de um arquivo gerado durante o processo de build, consolidando os vínculos entre requisitos, casos de teste e resultados obtidos.
 
-### 6.2 Geração e Estrutura
+### 7.2 Geração e Estrutura
 - O pipeline de build consolidará relatórios de testes (por exemplo, resultados em formato JSON).
 - Um script automatizado será responsável por gerar o arquivo de rastreabilidade, contendo:
   - Identificador do build;
@@ -105,6 +133,28 @@ A rastreabilidade será garantida por meio de um arquivo gerado durante o proces
   - Status de execução (aprovado ou reprovado);
   - Links ou referências para evidências (se aplicável).
 
-### 6.3 Armazenamento
+### 7.3 Armazenamento
 O artefato de execução dos testes será salvo em pasta específica do projeto.
 
+## 8. Gestão de Defeitos
+
+### 8.1 Objetivo
+
+Padronizar a identificação, registro, triagem, correção, verificação e encerramento de defeitos encontrados nas fases de teste.
+
+### 8.2 Fluxo
+1. **Registro**: abrir item com título claro, passos para reproduzir, resultado obtido/esperado, evidências (logs/prints), ambiente e versão.
+2. **Classificação**: atribuir **severidade** (Crítica/Alta/Média/Baixa) e **prioridade** (P1–P4).
+3. **Triagem**: avaliar impacto/escopo, responsável técnico e plano de correção.
+4. **Correção**: implementação e revisão de código, com referência ao defeito.
+5. **Validação**: reexecutar cenário, **teste de regressão** relacionado e atualizar evidências.
+6. **Encerramento/Reabertura**: encerrar quando validado; reabrir se o problema persistir ou houver efeitos colaterais.
+
+### 8.3 Regras gerais:
+- Defeitos **Críticos/Altos** bloqueiam avanço da fase/entrega.
+- Toda correção exige **evidência** e, quando aplicável, **teste automatizado** associado.
+- Métricas mínimas: defeitos por severidade, tempo médio de correção (MTTR), taxa de reabertura.
+
+**Ferramenta de rastreio:** utilizar o rastreador oficial do projeto (Aba Projects do repositório).
+
+---
