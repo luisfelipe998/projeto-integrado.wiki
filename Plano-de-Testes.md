@@ -3,6 +3,8 @@
 ## 1. Objetivo
 Estabelecer as etapas e os tipos de teste necessários para garantir que o sistema seja desenvolvido corretamente (**verificação**) e atenda aos requisitos e expectativas do usuário (**validação**), conforme o modelo em “V”.
 
+Os testes se encontram na pagina `/tests` do projeto, com cada um apresentando um README.md apropriado.
+
 ## 1.1 Dentro do Escopo
 
 Validação dos **requisitos funcionais** definidos.
